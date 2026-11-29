@@ -18,9 +18,32 @@ export interface Store {
   remove(table: string, id: string): Promise<void>;
 }
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const anon = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
-export const supabase: SupabaseClient | null = url && anon ? createClient(url, anon, { auth: { persistSession: true, autoRefreshToken: true } }) : null;
+// Normaliza o que foi colado na Vercel: espaços, aspas, falta de https://, barra ou /rest/v1 no fim.
+function normalizeUrl(raw: string | undefined): string {
+  let u = (raw ?? '').trim().replace(/^["']|["']$/g, '').trim();
+  if (!u) return '';
+  if (!/^https?:\/\//i.test(u)) u = `https://${u}`;
+  return u.replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+}
+const url = normalizeUrl(import.meta.env.VITE_SUPABASE_URL as string | undefined);
+const anon = ((import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) ?? '').trim().replace(/^["']|["']$/g, '').trim();
+
+/** Erro de configuração visível na tela (nunca cai em modo local escondido quando a pessoa tentou configurar o Supabase). */
+export let configError: string | null = null;
+
+function makeClient(): SupabaseClient | null {
+  if (!url && !anon) return null;
+  if (!url) { configError = 'A variável VITE_SUPABASE_URL está vazia.'; return null; }
+  if (!anon) { configError = 'A variável VITE_SUPABASE_ANON_KEY está vazia.'; return null; }
+  try {
+    new URL(url);
+    return createClient(url, anon, { auth: { persistSession: true, autoRefreshToken: true } });
+  } catch (e) {
+    configError = `O endereço em VITE_SUPABASE_URL não é válido (${url}). Ele deve ser https://<id>.supabase.co`;
+    return null;
+  }
+}
+export const supabase: SupabaseClient | null = makeClient();
 
 const PAGE = 1000;
 
