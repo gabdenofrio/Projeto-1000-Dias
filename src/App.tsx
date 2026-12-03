@@ -1,10 +1,13 @@
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from './data/auth';
 import { useProfile } from './data/hooks';
 import { Layout } from './components/Layout';
 import Login from './pages/Login';
 import Onboarding from './pages/Onboarding';
 import Today from './pages/Today';
+import Checkin, { useCheckinDone } from './pages/Checkin';
+import { todayISO } from './lib/dates';
 import Dashboard from './pages/Dashboard';
 import AreaPage from './pages/Area';
 import Agenda from './pages/Agenda';
@@ -29,7 +32,9 @@ export default function App() {
   if (!profile?.onboarding_completed_at) return <Onboarding />;
   return (
     <Layout>
+      <OpenCheckinFirst />
       <Routes>
+        <Route path="/checkin" element={<Checkin key={location.search} />} />
         <Route path="/" element={<Today key={location.search} />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/area/:slug" element={<AreaPage />} />
@@ -43,4 +48,19 @@ export default function App() {
       </Routes>
     </Layout>
   );
+}
+
+/** Ao abrir o app, se o check-in de hoje ainda não foi feito, começa por ele (uma vez por sessão). */
+function OpenCheckinFirst() {
+  const { done, loading } = useCheckinDone(todayISO());
+  const location = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (loading) return;
+    let seen = false;
+    try { seen = sessionStorage.getItem('p1000-checkin-redirect') === '1'; sessionStorage.setItem('p1000-checkin-redirect', '1'); } catch { /* ignore */ }
+    if (!seen && !done && location.pathname === '/' && !location.search) navigate('/checkin', { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading]);
+  return null;
 }

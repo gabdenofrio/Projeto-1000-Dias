@@ -1,10 +1,11 @@
 import {
-  BookOpen, Briefcase, CalendarDays, ClipboardCheck, FlaskConical, HeartPulse, Hourglass, LayoutDashboard, Leaf, Megaphone,
+  BookOpen, Briefcase, ClipboardPen, CalendarDays, ClipboardCheck, FlaskConical, HeartPulse, Hourglass, LayoutDashboard, Leaf, Megaphone,
   NotebookPen, Settings, Sparkles, Sun, Target, TrendingUp, Users, type LucideIcon,
 } from 'lucide-react';
 
 export interface NavItem { to: string; label: string; icon: LucideIcon; group: 'main' | 'areas' | 'tools' }
 export const NAV: NavItem[] = [
+  { to: '/checkin', label: 'Check-in do dia', icon: ClipboardPen, group: 'main' },
   { to: '/', label: 'Hoje', icon: Sun, group: 'main' },
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, group: 'main' },
   { to: '/area/saude', label: 'Saúde e condicionamento', icon: HeartPulse, group: 'areas' },
@@ -23,4 +24,4 @@ export const NAV: NavItem[] = [
   { to: '/metas', label: 'Metas', icon: Target, group: 'tools' },
   { to: '/configuracoes', label: 'Integrações e configurações', icon: Settings, group: 'tools' },
 ];
-export const BOTTOM = ['/', '/dashboard', '/diario', '/revisoes'];
+export const BOTTOM = ['/checkin', '/', '/dashboard', '/diario'];

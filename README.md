@@ -8,6 +8,7 @@ Sistema operacional pessoal para 1.000 dias (29/11/2026 a 24/08/2029). PWA mobil
 
 - Login por e-mail e senha ou link mágico (Supabase Auth)
 - Onboarding com baseline (toda pergunta pode ser pulada; nada é inventado)
+- **Check-in do dia**: um formulário único (como foi o dia, rotina, números de cada área e fechamento) que abre ao entrar no app e alimenta todos os dashboards
 - Tela **Hoje**: dia do projeto, prioridade, 3 entregas, missão do negócio, checklist da rotina com todos os status, energia, Dia Essencial, tipo de dia, tempo livre, conflitos e sugestões
 - **Índice de Coerência** (consistência + qualidade; resultados externos fora), com cobertura de dados
 - **Dashboard** com heatmap dos 1.000 dias, radar das áreas, evolução, planejado × realizado, horas por área, comparativos, filtros e drill-down

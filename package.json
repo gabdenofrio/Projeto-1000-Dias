@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:sql": "node tests/sql/check-migration.mjs",
-    "test:e2e": "node tests/e2e/smoke.cjs",
+    "test:e2e": "node tests/e2e/smoke.cjs && node tests/e2e/checkin.cjs /tmp",
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {

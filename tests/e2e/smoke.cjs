@@ -22,6 +22,9 @@ const out = process.argv[2] || '.';
   await p.getByRole('button', { name: 'Continuar' }).click();
   await p.getByPlaceholder('Ex.: Treinar musculação 4x por semana').fill('Treinar musculação 4x por semana');
   await p.getByRole('button', { name: /Começar/ }).click();
+  // Ao entrar sem check-in feito, o app abre o check-in do dia
+  await p.getByRole('heading', { name: 'Check-in do dia' }).waitFor({ timeout: 10000 });
+  await p.getByRole('link', { name: 'Hoje' }).first().click();
   await p.getByText('Rotina e hábitos').waitFor({ timeout: 10000 });
   await p.screenshot({ path: `${out}/02-hoje-vazio.png`, fullPage: true });
   // Concluir os três primeiros hábitos

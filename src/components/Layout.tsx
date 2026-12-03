@@ -96,7 +96,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <ul className="grid grid-cols-5">
           {BOTTOM.map((to) => {
             const n = NAV.find((x) => x.to === to)!;
-            const label = to === '/revisoes' ? 'Revisões' : to === '/diario' ? 'Diário' : n.label;
+            const label = to === '/revisoes' ? 'Revisões' : to === '/diario' ? 'Diário' : to === '/checkin' ? 'Check-in' : n.label;
             return (
               <li key={to}>
                 <NavLink to={to} end={to === '/'} className={({ isActive }) => cx('flex flex-col items-center gap-1 pb-1 pt-2.5 text-[10.5px]', isActive ? 'text-ink' : 'text-faint')}>

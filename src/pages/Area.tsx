@@ -169,7 +169,7 @@ export default function AreaPage() {
               <ul className="divide-y divide-line">
                 {[...obsFor(drill.id)].reverse().map((o) => (
                   <li key={o.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
-                    <div><div className="tabular">{num(Number(o.value), 2)} {o.unit ?? ''}</div><div className="text-[11px] text-faint">{fmtFull(o.local_date)} · {o.source === 'baseline' ? 'ponto de partida' : o.source}{o.notes ? ` · ${o.notes}` : ''}</div></div>
+                    <div><div className="tabular">{num(Number(o.value), 2)} {o.unit ?? ''}</div><div className="text-[11px] text-faint">{fmtFull(o.local_date)} · {o.source === 'baseline' ? 'ponto de partida' : o.source === 'checkin' ? 'check-in' : o.source}{o.notes ? ` · ${o.notes}` : ''}</div></div>
                     <button className="btn-ghost h-8 px-2 text-faint" aria-label="Excluir registro" onClick={() => confirm('Excluir este registro?') && obsSave.remove.mutate(o.id)}><Trash2 size={15} /></button>
                   </li>
                 ))}
