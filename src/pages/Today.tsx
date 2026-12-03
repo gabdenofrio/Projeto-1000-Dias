@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AlertTriangle, Check, ChevronRight, Clock, Plus, Sparkles } from 'lucide-react';
+import { useCheckinDone } from './Checkin';
 import { Card, Coverage, Field, Note, PageHeader, Ring, Scale, Toggle, cx } from '@/components/ui';
 import { DayTypePicker, HabitLogSheet, MetricLogSheet, STATUS_LABEL, STATUS_STYLE, useLogHabit } from '@/components/logging';
 import { useAreas, useDayResults, useHabits, useMetrics, useProfile, useSave, useTable } from '@/data/hooks';
@@ -85,6 +86,7 @@ export default function Today() {
   const deliverables: Deliverable[] = plan?.deliverables?.length ? plan.deliverables : [{ text: '', done: false }, { text: '', done: false }, { text: '', done: false }];
   const lowEnergy = checkin?.energy != null && checkin.energy <= 2;
   const threshold = Number(profile?.coverage_threshold ?? 60);
+  const checkinDone = useCheckinDone(date);
 
   return (
     <div>
@@ -100,6 +102,16 @@ export default function Today() {
           </div>
         }
       />
+
+      {!checkinDone.loading && (
+        <Link to={`/checkin?data=${date}`} className={cx('mb-4 flex items-center gap-3 rounded-2xl p-4', checkinDone.done ? 'card' : 'bg-accent text-accent-ink')}>
+          <div className="min-w-0 flex-1">
+            <div className="font-semibold">{checkinDone.done ? 'Check-in feito' : 'Fazer o check-in do dia'}</div>
+            <div className={cx('text-sm', checkinDone.done ? 'text-muted' : 'opacity-80')}>{checkinDone.done ? 'Toque para revisar ou completar.' : 'Um formulário só, com tudo do dia. Uns 3 minutos.'}</div>
+          </div>
+          <ChevronRight size={18} />
+        </Link>
+      )}
 
       {dayN < 1 && <div className="mb-4"><Note>A jornada começa em {start.split('-').reverse().join('/')}. Você já pode registrar, mas os dias anteriores não entram nos 1.000.</Note></div>}
 
