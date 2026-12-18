@@ -31,13 +31,32 @@ const anon = ((import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) ?? 
 /** Erro de configuração visível na tela (nunca cai em modo local escondido quando a pessoa tentou configurar o Supabase). */
 export let configError: string | null = null;
 
+/** Tempo máximo de espera por uma resposta do Supabase antes de desistir e mostrar um erro. */
+export const SUPABASE_TIMEOUT_MS = 15_000;
+
+// Sem isso, se o Supabase não responder (por exemplo, projeto pausado), a requisição fica pendurada e o app trava em "Carregando…".
+function fetchWithTimeout(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), SUPABASE_TIMEOUT_MS);
+  init?.signal?.addEventListener('abort', () => ctrl.abort());
+  return fetch(input, { ...init, signal: ctrl.signal })
+    .catch((e) => {
+      if (ctrl.signal.aborted && !init?.signal?.aborted) throw new Error('O servidor de dados (Supabase) não respondeu a tempo.');
+      throw e;
+    })
+    .finally(() => clearTimeout(timer));
+}
+
 function makeClient(): SupabaseClient | null {
   if (!url && !anon) return null;
   if (!url) { configError = 'A variável VITE_SUPABASE_URL está vazia.'; return null; }
   if (!anon) { configError = 'A variável VITE_SUPABASE_ANON_KEY está vazia.'; return null; }
   try {
     new URL(url);
-    return createClient(url, anon, { auth: { persistSession: true, autoRefreshToken: true } });
+    return createClient(url, anon, {
+      auth: { persistSession: true, autoRefreshToken: true },
+      global: { fetch: fetchWithTimeout },
+    });
   } catch (e) {
     configError = `O endereço em VITE_SUPABASE_URL não é válido (${url}). Ele deve ser https://<id>.supabase.co`;
     return null;

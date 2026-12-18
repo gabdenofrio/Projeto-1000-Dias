@@ -21,14 +21,33 @@ function Splash({ text = 'Carregando…' }: { text?: string }) {
   return <div className="grid h-full min-h-screen place-items-center text-sm text-muted">{text}</div>;
 }
 
+/** Tela de erro de conexão, com o que fazer e um botão para tentar de novo (nunca um "Carregando…" eterno). */
+function ConnectionProblem({ detail }: { detail: string }) {
+  return (
+    <div className="flex min-h-[100dvh] items-center justify-center p-6">
+      <div className="max-w-sm space-y-3">
+        <h1 className="text-lg font-semibold">Não foi possível carregar seus dados</h1>
+        <p className="text-sm text-muted break-words">{detail}</p>
+        <p className="text-sm text-muted">
+          Confira sua internet. Se ela estiver ok, o banco de dados pode estar pausado: o plano gratuito do Supabase pausa
+          o projeto depois de alguns dias sem uso. Entre em supabase.com/dashboard, abra o projeto e clique em
+          “Restore project”. Seus dados continuam guardados.
+        </p>
+        <button className="btn-primary h-10 px-4" onClick={() => location.reload()}>Tentar de novo</button>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
-  const { loading, userId } = useAuth();
+  const { loading, userId, error: authError } = useAuth();
   const location = useLocation();
   const { profile, loading: profileLoading, error } = useProfile();
   if (loading) return <Splash />;
+  if (authError) return <ConnectionProblem detail={authError} />;
   if (!userId) return <Login />;
   if (profileLoading) return <Splash />;
-  if (error) return <Splash text={`Não foi possível carregar seus dados: ${(error as Error).message}`} />;
+  if (error) return <ConnectionProblem detail={(error as Error).message} />;
   if (!profile?.onboarding_completed_at) return <Onboarding />;
   return (
     <Layout>
