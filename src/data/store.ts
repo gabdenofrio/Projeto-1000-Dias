@@ -185,7 +185,7 @@ export const store: Store = supabase ? supabaseStore(supabase) : localStore;
 
 export const ALL_TABLES = [
   'profiles', 'life_areas', 'goals', 'goal_versions', 'metric_definitions', 'metric_observations', 'habits', 'habit_schedules',
-  'habit_logs', 'daily_plans', 'daily_checkins', 'journal_entries', 'weekly_reviews', 'monthly_reviews', 'change_log',
+  'habit_logs', 'daily_plans', 'daily_checkins', 'journal_entries', 'weekly_reviews', 'monthly_reviews', 'book_sources', 'change_log',
 ] as const;
 
 export function clearLocalData() {

@@ -195,3 +195,23 @@ export interface MonthlyReview {
   notes: string | null;
   completed_at: string | null;
 }
+
+export type BookSourceKind = 'livro' | 'artigo' | 'curso' | 'video' | 'podcast' | 'outro';
+export type BookSourceStatus = 'estudando' | 'fila' | 'lido' | 'pausado';
+/** Bibliografia do livro: o que está sendo lido ou estudado para escrevê-lo. */
+export interface BookSource {
+  id: ID;
+  title: string;
+  author: string | null;
+  kind: BookSourceKind;
+  status: BookSourceStatus;
+  pages_total: number | null;
+  current_page: number | null;
+  started_on: string | null;
+  finished_on: string | null;
+  book_part: string | null;
+  notes: string | null;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}

@@ -4,6 +4,7 @@ import { Line, LineChart, ResponsiveContainer, Tooltip, YAxis } from 'recharts';
 import { Plus, Trash2 } from 'lucide-react';
 import { Bar, Card, Coverage, Empty, Note, PageHeader, Sheet, Stat, num, pct } from '@/components/ui';
 import { MetricLogSheet } from '@/components/logging';
+import { BOOK_AREA, Bibliography, WritingProgress, useBookSources } from '@/components/Book';
 import { useDayResults, useGoals, useMetrics, useProfile, useSave, useTable } from '@/data/hooks';
 import { aggregate, computePeriod, scheduleFor } from '@/lib/coherence';
 import { addDays, fmtFull, fmtShort, monthStart, rangeDays, todayISO } from '@/lib/dates';
@@ -13,7 +14,7 @@ const UPCOMING: Record<string, { phase: number; text: string }[]> = {
   saude: [{ phase: 4, text: 'Registro de treinos com cargas e repetições, e importação de Apple Health (via Atalhos), Strava e Fitbit.' }],
   marca: [{ phase: 3, text: 'Biblioteca de conteúdos, calendário editorial, matriz tema × formato e métricas do Instagram.' }],
   negocio: [{ phase: 3, text: 'Dashboard financeiro, produtos, vendas por webhook (Hotmart, Kiwify, Stripe, Mercado Pago), Meta Ads e reconciliação.' }],
-  intelectual: [{ phase: 4, text: 'Biblioteca de livros e cursos com progresso, anotações e indicador de aproveitamento.' }],
+  intelectual: [],
   imagem: [{ phase: 4, text: 'Diário visual privado de looks, com fotos em armazenamento privado.' }],
   familia: [],
   carreira: [{ phase: 2, text: 'Integração com Google Calendar e Outlook para entregas e horas de trabalho.' }],
@@ -34,6 +35,7 @@ export default function AreaPage() {
   const obsSave = useSave('metric_observations');
   const [logFor, setLogFor] = useState<string | null | false>(false);
   const [drill, setDrill] = useState<MetricDefinition | null>(null);
+  const book = useBookSources();
 
   const area = ctx.areas.find((a) => a.slug === slug);
   const p = useMemo(() => (area ? computePeriod(ctx, days, from, today) : null), [ctx, days, area, from, today]);
@@ -83,6 +85,13 @@ export default function AreaPage() {
           <Stat label="Metas ativas" value={areaGoals.filter((g) => g.status === 'active').length} />
         )}
       </div>
+
+      {slug === BOOK_AREA && (
+        <div className="mt-4 space-y-4">
+          <WritingProgress metrics={areaMetrics} observations={obsAll.data ?? []} sources={book.sources} />
+          <Bibliography />
+        </div>
+      )}
 
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card title="Hábitos (últimos 30 dias)">

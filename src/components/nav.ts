@@ -1,6 +1,6 @@
 import {
-  BookOpen, Briefcase, ClipboardPen, CalendarDays, ClipboardCheck, FlaskConical, HeartPulse, Hourglass, LayoutDashboard, Leaf, Megaphone,
-  NotebookPen, Settings, Sparkles, Sun, Target, TrendingUp, Users, type LucideIcon,
+  Briefcase, ClipboardPen, CalendarDays, ClipboardCheck, FlaskConical, HeartPulse, Hourglass, LayoutDashboard, Leaf, Megaphone,
+  NotebookPen, PenLine, Settings, Sparkles, Sun, Target, TrendingUp, Users, type LucideIcon,
 } from 'lucide-react';
 
 export interface NavItem { to: string; label: string; icon: LucideIcon; group: 'main' | 'areas' | 'tools' }
@@ -11,7 +11,7 @@ export const NAV: NavItem[] = [
   { to: '/area/saude', label: 'Saúde e condicionamento', icon: HeartPulse, group: 'areas' },
   { to: '/area/marca', label: 'Marca pessoal e conteúdo', icon: Megaphone, group: 'areas' },
   { to: '/area/negocio', label: 'Negócio digital e finanças', icon: TrendingUp, group: 'areas' },
-  { to: '/area/intelectual', label: 'Desenvolvimento intelectual', icon: BookOpen, group: 'areas' },
+  { to: '/area/intelectual', label: 'Escrita do livro', icon: PenLine, group: 'areas' },
   { to: '/area/imagem', label: 'Imagem e autoestima', icon: Sparkles, group: 'areas' },
   { to: '/area/familia', label: 'Família e relacionamento', icon: Users, group: 'areas' },
   { to: '/area/carreira', label: 'Carreira', icon: Briefcase, group: 'areas' },

@@ -313,7 +313,7 @@ export default function Dashboard() {
 }
 
 function maxDate(a: string, b: string) { return a > b ? a : b; }
-const SHORT: Record<string, string> = { 'Saúde e condicionamento': 'Saúde', 'Marca pessoal e conteúdo': 'Marca', 'Negócio digital e finanças': 'Negócio', 'Desenvolvimento intelectual': 'Intelecto', 'Imagem e autoestima': 'Imagem', 'Família e relacionamento': 'Família', 'Carreira': 'Carreira', 'Saúde emocional': 'Emocional', 'Gestão do tempo': 'Tempo' };
+const SHORT: Record<string, string> = { 'Saúde e condicionamento': 'Saúde', 'Marca pessoal e conteúdo': 'Marca', 'Negócio digital e finanças': 'Negócio', 'Escrita do livro': 'Livro', 'Desenvolvimento intelectual': 'Intelecto', 'Imagem e autoestima': 'Imagem', 'Família e relacionamento': 'Família', 'Carreira': 'Carreira', 'Saúde emocional': 'Emocional', 'Gestão do tempo': 'Tempo' };
 function shortName(n: string) { return SHORT[n] ?? n.split(' e ')[0]; }
 function signed(v: number) { return `${v > 0 ? '+' : ''}${v.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}`; }
 function pearson(x: number[], y: number[]): number | null {

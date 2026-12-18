@@ -26,7 +26,7 @@ const base = 'http://localhost:4173';
   await groups('Tempo de qualidade com a família (manhã)').getByRole('button', { name: 'Não fiz' }).click();
   // Números
   await p.getByLabel(/^Passos/).fill('8500');
-  await p.getByLabel(/^Páginas lidas/).fill('20');
+  await p.getByLabel(/^Páginas escritas/).fill('20');
   await p.getByRole('group').filter({ hasText: 'Presença percebida' }).first().getByRole('button', { name: '4', exact: true }).click();
   // Fechamento
   await p.getByLabel('O que fiz bem hoje?').fill('Treinei mesmo cansada');
