@@ -21,6 +21,14 @@ function Splash({ text = 'Carregando…' }: { text?: string }) {
   return <div className="grid h-full min-h-screen place-items-center text-sm text-muted">{text}</div>;
 }
 
+/** Apaga a sessão do Supabase guardada no aparelho (às vezes um login antigo trava a renovação) e recarrega. */
+function resetLogin() {
+  try {
+    for (const k of Object.keys(localStorage)) if (k.startsWith('sb-')) localStorage.removeItem(k);
+  } catch { /* ignore */ }
+  location.reload();
+}
+
 /** Tela de erro de conexão, com o que fazer e um botão para tentar de novo (nunca um "Carregando…" eterno). */
 function ConnectionProblem({ detail }: { detail: string }) {
   return (
@@ -33,7 +41,11 @@ function ConnectionProblem({ detail }: { detail: string }) {
           o projeto depois de alguns dias sem uso. Entre em supabase.com/dashboard, abra o projeto e clique em
           “Restore project”. Seus dados continuam guardados.
         </p>
-        <button className="btn-primary h-10 px-4" onClick={() => location.reload()}>Tentar de novo</button>
+        <div className="flex flex-wrap gap-2">
+          <button className="btn-primary h-10 px-4" onClick={() => location.reload()}>Tentar de novo</button>
+          <button className="h-10 px-4 text-sm text-muted underline" onClick={resetLogin}>Sair e entrar de novo</button>
+        </div>
+        <p className="text-xs text-muted">“Sair e entrar de novo” apaga só o login guardado neste aparelho; seus dados ficam no servidor.</p>
       </div>
     </div>
   );
