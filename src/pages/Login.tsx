@@ -51,7 +51,7 @@ export default function Login() {
           <button className="btn-primary h-11 w-full" disabled={busy}>
             {busy ? 'Aguarde…' : mode === 'senha' ? 'Entrar' : mode === 'link' ? 'Enviar link' : 'Criar conta'}
           </button>
-          {msg && <p className={msg.tone === 'err' ? 'text-sm text-red-500' : 'text-sm text-muted'}>{msg.text}</p>}
+          {msg && <p className={msg.tone === 'err' ? 'text-sm text-danger' : 'text-sm text-muted'}>{msg.text}</p>}
         </form>
       </div>
     </div>

@@ -130,7 +130,7 @@ export default function Goals() {
             </div>
             <Field label="Prazo"><input className="input" type="date" value={draft.due_date ?? ''} onChange={(e) => setDraft({ ...draft, due_date: e.target.value || null })} /></Field>
             {draft.id && <Field label="Motivo da revisão"><input className="input" value={draft.reason ?? ''} onChange={(e) => setDraft({ ...draft, reason: e.target.value })} placeholder="Ex.: ajustei após férias" /></Field>}
-            {err && <p className="text-sm text-red-500">{err}</p>}
+            {err && <p className="text-sm text-danger">{err}</p>}
             <button className="btn-primary h-11 w-full" onClick={submit}>{draft.id ? 'Salvar nova versão' : 'Criar meta'}</button>
           </div>
         )}

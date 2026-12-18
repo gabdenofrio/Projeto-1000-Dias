@@ -133,7 +133,7 @@ export default function AreaPage() {
                   </div>
                   <div className="mt-2 h-10">
                     {series.length > 1 ? (
-                      <ResponsiveContainer><LineChart data={series}><YAxis hide domain={['auto', 'auto']} /><Line dataKey="v" stroke="#3DF6B7" strokeWidth={1.75} dot={false} isAnimationActive={false} /><Tooltip contentStyle={{ display: 'none' }} /></LineChart></ResponsiveContainer>
+                      <ResponsiveContainer><LineChart data={series}><YAxis hide domain={['auto', 'auto']} /><Line dataKey="v" stroke="rgb(var(--accent))" strokeWidth={1.75} dot={false} isAnimationActive={false} /><Tooltip contentStyle={{ display: 'none' }} /></LineChart></ResponsiveContainer>
                     ) : <div className="pt-3 text-[11px] text-faint">{obs.length ? '1 registro' : 'sem registros'}</div>}
                   </div>
                 </button>
