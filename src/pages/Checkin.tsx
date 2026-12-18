@@ -4,6 +4,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Check } from 'lucide-react';
 import { Card, Field, Note, PageHeader, Scale, Segmented, cx } from '@/components/ui';
 import { DayTypePicker } from '@/components/logging';
+import { BOOK_AREA, progressOf, useBookSources } from '@/components/Book';
 import { useAreas, useHabits, useMetrics, useProfile, useTable } from '@/data/hooks';
 import { store } from '@/data/store';
 import { aggregate, scheduleFor } from '@/lib/coherence';
@@ -62,8 +63,10 @@ export default function Checkin() {
   const logsQ = useTable<HabitLog>('habit_logs', { eq: { local_date: date } });
   const obsQ = useTable<MetricObservation>('metric_observations', { eq: { local_date: date } });
   const journalQ = useTable<JournalEntry>('journal_entries', { eq: { local_date: date } });
+  const book = useBookSources();
+  const reading = useMemo(() => book.sources.filter((b) => b.status === 'estudando'), [book.sources]);
 
-  const loading = plans.isLoading || checkins.isLoading || logsQ.isLoading || obsQ.isLoading || journalQ.isLoading || areas.isLoading || metrics.isLoading;
+  const loading = plans.isLoading || checkins.isLoading || logsQ.isLoading || obsQ.isLoading || journalQ.isLoading || areas.isLoading || metrics.isLoading || book.loading;
   const plan = plans.data?.[0];
   const checkin = checkins.data?.[0];
   const logs = logsQ.data ?? [];
@@ -76,6 +79,7 @@ export default function Checkin() {
   const [answers, setAnswers] = useState<Record<string, Answer | undefined>>({});
   const [values, setValues] = useState<Record<string, string>>({});
   const [notes, setNotes] = useState('');
+  const [pages, setPages] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -101,8 +105,9 @@ export default function Checkin() {
     setAnswers(Object.fromEntries(scheduled.map((s) => [s.habit.id, s.log && s.log.status !== 'planned' && s.log.status !== 'rescheduled' ? (s.log.status as Answer) : undefined])));
     setValues(Object.fromEntries(shownMetrics.map((m) => { const o = fromCheckin(m.id); return [m.id, o ? String(o.value) : '']; })));
     setNotes(journal?.body ?? '');
+    setPages(Object.fromEntries(reading.map((b) => [b.id, b.current_page == null ? '' : String(b.current_page)])));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading, date, plans.dataUpdatedAt, checkins.dataUpdatedAt, logsQ.dataUpdatedAt, obsQ.dataUpdatedAt, journalQ.dataUpdatedAt, scheduled.length, shownMetrics.length]);
+  }, [loading, date, plans.dataUpdatedAt, checkins.dataUpdatedAt, logsQ.dataUpdatedAt, obsQ.dataUpdatedAt, journalQ.dataUpdatedAt, scheduled.length, shownMetrics.length, reading]);
 
   useEffect(() => { setSaved(false); setErr(null); }, [date]);
 
@@ -164,7 +169,14 @@ export default function Checkin() {
           observed_at: new Date().toISOString(), source: CHECKIN_SOURCE,
         }));
       }
-      // 5. Diário livre
+      // 5. Onde parou em cada leitura do livro
+      for (const b of reading) {
+        const raw = (pages[b.id] ?? '').trim();
+        const v = raw === '' ? null : Number(raw);
+        if (v != null && (!Number.isInteger(v) || v < 0)) throw new Error(`Página inválida em “${b.title}”.`);
+        if (v !== b.current_page) jobs.push(store.update('book_sources', b.id, { current_page: v }));
+      }
+      // 6. Diário livre
       const body = notes.trim();
       if (journal) {
         if (!body) jobs.push(store.remove('journal_entries', journal.id));
@@ -173,7 +185,7 @@ export default function Checkin() {
         jobs.push(store.insert('journal_entries', { kind: 'personal', local_date: date, title: 'Check-in', body, tags: [JOURNAL_TAG] }));
       }
       await Promise.all(jobs);
-      await Promise.all(['daily_plans', 'daily_checkins', 'habit_logs', 'metric_observations', 'journal_entries'].map((t) => qc.invalidateQueries({ queryKey: [t] })));
+      await Promise.all(['daily_plans', 'daily_checkins', 'habit_logs', 'metric_observations', 'journal_entries', 'book_sources'].map((t) => qc.invalidateQueries({ queryKey: [t] })));
       setSaved(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (e) {
@@ -229,6 +241,25 @@ export default function Checkin() {
                   <MetricQuestion key={m.id} m={m} value={values[m.id] ?? ''} other={elsewhere(m)} weekly={m.frequency !== 'daily'}
                     onText={(v) => setNum(m.id, v)} onScale={(v) => setValues({ ...values, [m.id]: v == null ? '' : String(v) })} />
                 ))}
+                {area.slug === BOOK_AREA && reading.length > 0 && (
+                  <div className="space-y-3 border-t border-line pt-4">
+                    <div className="text-[15px]">Onde você parou nas leituras <span className="text-faint">· estudando agora</span></div>
+                    {reading.map((b) => {
+                      const p = progressOf({ pages_total: b.pages_total, current_page: pages[b.id] === '' || pages[b.id] == null ? null : Number(pages[b.id]) });
+                      return (
+                        <label key={b.id} className="flex items-center gap-3">
+                          <span className="min-w-0 flex-1 text-sm">
+                            <span className="block truncate">{b.title}</span>
+                            <span className="block text-xs text-faint">{b.pages_total ? `de ${b.pages_total} páginas${p != null ? ` · ${Math.round(p)}%` : ''}` : 'página atual'}</span>
+                          </span>
+                          <input className="input h-10 w-24 text-right tabular" inputMode="numeric" placeholder="p." value={pages[b.id] ?? ''}
+                            onChange={(e) => setPages({ ...pages, [b.id]: e.target.value.replace(/\D/g, '') })} />
+                        </label>
+                      );
+                    })}
+                    <p className="text-xs text-faint">Para adicionar ou concluir leituras, use a <Link className="underline" to={`/area/${BOOK_AREA}`}>página do livro</Link>.</p>
+                  </div>
+                )}
               </div>
             </Card>
           ))}
