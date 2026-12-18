@@ -66,7 +66,7 @@ export default function Journal() {
             <Field label="Texto"><textarea className="textarea min-h-[180px]" value={editing.body ?? ''} onChange={(e) => setEditing({ ...editing, body: e.target.value })} autoFocus /></Field>
             <Field label="Marcadores" hint="Separe por vírgulas."><input className="input" value={(editing.tags ?? []).join(', ')} onChange={(e) => setEditing({ ...editing, tags: e.target.value.split(',').map((t) => t.trim()) })} /></Field>
             <div className="flex gap-2">
-              {editing.id && <button className="btn-outline text-red-500" onClick={async () => { if (confirm('Excluir esta entrada?')) { await save.remove.mutateAsync(editing.id!); setEditing(null); } }}><Trash2 size={15} /></button>}
+              {editing.id && <button className="btn-outline text-danger" onClick={async () => { if (confirm('Excluir esta entrada?')) { await save.remove.mutateAsync(editing.id!); setEditing(null); } }}><Trash2 size={15} /></button>}
               <button className="btn-primary h-11 flex-1" onClick={submit} disabled={!editing.body?.trim()}>Salvar</button>
             </div>
           </div>

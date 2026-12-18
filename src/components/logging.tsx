@@ -179,7 +179,7 @@ export function MetricLogSheet({ open, onClose, metrics, areas, date, initialMet
         )}
         <Field label="Data"><input className="input" type="date" value={day} onChange={(e) => setDay(e.target.value)} /></Field>
         <Field label="Observações"><input className="input" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Opcional" /></Field>
-        {err && <p className="text-sm text-red-500">{err}</p>}
+        {err && <p className="text-sm text-danger">{err}</p>}
         <button className="btn-primary h-11 w-full" onClick={submit} disabled={!m || obs.insert.isPending}>Salvar registro</button>
       </div>
     </Sheet>

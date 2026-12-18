@@ -274,7 +274,7 @@ function Metrics() {
             </div>
             {d.kind === 'execution' && <Toggle checked={!!d.in_coherence_index} onChange={(v) => setD({ ...d, in_coherence_index: v })} label="Conta no Índice de Coerência (diário, com meta, limitado a 100%)" />}
             {d.id && <Toggle checked={d.active !== false} onChange={(v) => setD({ ...d, active: v })} label="Ativo" />}
-            {err && <p className="text-sm text-red-500">{err}</p>}
+            {err && <p className="text-sm text-danger">{err}</p>}
             <button className="btn-primary h-11 w-full" onClick={async () => { if (d.id && d.active === false) await save.update.mutateAsync({ id: d.id, patch: { active: false } }); await submit(); }}>Salvar</button>
           </div>
         )}
@@ -407,7 +407,7 @@ function DataTab() {
       </Card>
       <Card title="Excluir dados" className="lg:col-span-2">
         <p className="mb-3 text-sm text-muted">{mode === 'local' ? 'Apaga todos os dados deste navegador.' : 'Apaga sua conta e todos os registros no banco (LGPD). Não é possível desfazer.'}</p>
-        <button className="btn-outline text-red-500" onClick={deleteAll}>Excluir tudo</button>
+        <button className="btn-outline text-danger" onClick={deleteAll}>Excluir tudo</button>
       </Card>
     </div>
   );

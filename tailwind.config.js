@@ -5,7 +5,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        accent: { DEFAULT: '#3DF6B7', ink: '#04140E', soft: 'rgb(61 246 183 / 0.14)' },
+        accent: { DEFAULT: 'rgb(var(--accent) / <alpha-value>)', ink: 'rgb(var(--accent-ink) / <alpha-value>)', soft: 'rgb(var(--accent) / 0.12)' },
+        danger: 'rgb(var(--danger) / <alpha-value>)',
         bg: 'rgb(var(--bg) / <alpha-value>)',
         surface: 'rgb(var(--surface) / <alpha-value>)',
         raised: 'rgb(var(--raised) / <alpha-value>)',
@@ -16,7 +17,7 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
-        display: ['"Instrument Serif"', 'Georgia', 'serif']
+        display: ['"DM Serif Display"', 'Georgia', 'serif']
       },
       borderRadius: { xl: '14px', '2xl': '20px' }
     }

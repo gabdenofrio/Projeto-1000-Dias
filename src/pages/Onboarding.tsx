@@ -231,7 +231,7 @@ export default function Onboarding() {
               </div>
             ))}
             <button className="btn-outline" onClick={() => setGoals([...goals, { title: '', area: 'saude', horizon: 'medium', target: '', unit: '' }])}>Adicionar meta</button>
-            {err && <p className="text-sm text-red-500">Não foi possível salvar: {err}</p>}
+            {err && <p className="text-sm text-danger">Não foi possível salvar: {err}</p>}
           </>
         )}
       </div>

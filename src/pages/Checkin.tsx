@@ -263,7 +263,7 @@ export default function Checkin() {
 
       <div className="sticky bottom-[calc(76px+env(safe-area-inset-bottom))] z-20 mt-4 md:bottom-4">
         <div className="mx-auto max-w-2xl">
-          {err && <p className="mb-2 rounded-xl bg-red-500/10 px-3 py-2 text-sm text-red-500">{err}</p>}
+          {err && <p className="mb-2 rounded-xl bg-danger/10 px-3 py-2 text-sm text-danger">{err}</p>}
           <div className="rounded-xl bg-bg shadow-lg">
           <button className="btn-primary h-12 w-full text-base" onClick={save} disabled={busy || loading}>
             {busy ? 'Salvando…' : `Salvar check-in${scheduled.length ? ` · ${answered}/${scheduled.length} atividades` : ''}`}

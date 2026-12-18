@@ -3,25 +3,33 @@
 @tailwind utilities;
 
 :root {
-  --bg: 250 250 249;
-  --surface: 255 255 255;
-  --raised: 244 244 242;
-  --line: 228 228 225;
-  --ink: 17 17 17;
-  --muted: 105 105 102;
-  --faint: 160 160 156;
-  --accent-text: 4 120 87; /* verde legível sobre fundo claro */
+  /* Claro: creme com vinho (identidade "1000 dias") */
+  --bg: 243 240 233;       /* #F3F0E9 creme */
+  --surface: 250 248 243;
+  --raised: 234 228 216;
+  --line: 222 212 198;
+  --ink: 90 16 12;         /* vinho bem escuro para leitura */
+  --muted: 128 84 78;
+  --faint: 170 138 130;
+  --accent: 116 20 16;     /* #741410 vinho */
+  --accent-ink: 243 240 233;
+  --accent-text: 116 20 16;
+  --danger: 180 35 24;
   color-scheme: light;
 }
 .dark {
-  --bg: 10 10 11;
-  --surface: 20 20 22;
-  --raised: 30 30 33;
-  --line: 44 44 48;
-  --ink: 240 240 238;
-  --muted: 160 160 158;
-  --faint: 105 105 104;
-  --accent-text: 61 246 183;
+  /* Escuro: fundo vinho com texto creme */
+  --bg: 116 20 16;         /* #741410 vinho */
+  --surface: 130 31 26;
+  --raised: 145 43 37;
+  --line: 160 62 55;
+  --ink: 243 240 233;      /* #F3F0E9 creme */
+  --muted: 226 202 194;
+  --faint: 196 150 142;
+  --accent: 243 240 233;
+  --accent-ink: 116 20 16;
+  --accent-text: 243 240 233;
+  --danger: 255 190 178;
   color-scheme: dark;
 }
 

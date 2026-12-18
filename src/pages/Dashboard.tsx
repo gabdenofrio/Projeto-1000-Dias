@@ -169,7 +169,7 @@ export default function Dashboard() {
                   <XAxis dataKey="label" tick={AXIS} tickLine={false} axisLine={false} minTickGap={24} />
                   <YAxis domain={[0, 100]} tick={AXIS} tickLine={false} axisLine={false} />
                   <Tooltip contentStyle={tooltipStyle} formatter={(v: any, n: any) => [`${v}`, n === 'avg7' ? 'média 7 dias' : 'índice do dia']} />
-                  <RBar maxBarSize={36} dataKey="index" fill="#3DF6B7" fillOpacity={0.35} radius={[3, 3, 0, 0]} />
+                  <RBar maxBarSize={36} dataKey="index" fill="rgb(var(--accent))" fillOpacity={0.35} radius={[3, 3, 0, 0]} />
                   <Line dataKey="avg7" stroke="rgb(var(--ink))" strokeWidth={1.75} dot={false} connectNulls />
                 </ComposedChart>
               </ResponsiveContainer>
@@ -185,7 +185,7 @@ export default function Dashboard() {
                   <PolarGrid stroke={GRID} />
                   <PolarAngleAxis dataKey="area" tick={{ fontSize: 10, fill: 'rgb(var(--muted))' }} />
                   <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
-                  <Radar dataKey="value" stroke="#3DF6B7" fill="#3DF6B7" fillOpacity={0.25} />
+                  <Radar dataKey="value" stroke="rgb(var(--accent))" fill="rgb(var(--accent))" fillOpacity={0.25} />
                 </RadarChart>
               </ResponsiveContainer>
             </div>
@@ -202,7 +202,7 @@ export default function Dashboard() {
                   <YAxis tick={AXIS} tickLine={false} axisLine={false} allowDecimals={false} />
                   <Tooltip contentStyle={tooltipStyle} />
                   <RBar maxBarSize={36} dataKey="planejado" fill="rgb(var(--line))" radius={[4, 4, 0, 0]} />
-                  <RBar maxBarSize={36} dataKey="realizado" fill="#3DF6B7" radius={[4, 4, 0, 0]} />
+                  <RBar maxBarSize={36} dataKey="realizado" fill="rgb(var(--accent))" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -232,7 +232,7 @@ export default function Dashboard() {
                   <XAxis dataKey="label" tick={AXIS} tickLine={false} axisLine={false} />
                   <YAxis domain={[0, 100]} tick={AXIS} tickLine={false} axisLine={false} />
                   <Tooltip contentStyle={tooltipStyle} formatter={(v: any, n: any) => [n === 'cobertura' ? `${v}%` : v, n === 'cobertura' ? 'cobertura' : 'índice']} />
-                  <RBar maxBarSize={36} dataKey="indice" fill="#3DF6B7" radius={[4, 4, 0, 0]} />
+                  <RBar maxBarSize={36} dataKey="indice" fill="rgb(var(--accent))" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
